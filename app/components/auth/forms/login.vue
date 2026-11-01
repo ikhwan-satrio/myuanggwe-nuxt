@@ -32,9 +32,9 @@ const form = useForm({
       toast.error(error.message || "Failed to login");
       return;
     }
-    
+
     await refreshNuxtData()
-    navigateTo("/dashboard");
+    toast.info("your email must be verified please check your inbox then try login again")
   },
 });
 </script>
@@ -54,27 +54,12 @@ const form = useForm({
           <template #default="{ field }">
             <UiFormItem>
               <UiLabel :for="field.name" class="text-xs sm:text-sm">Email</UiLabel>
-              <UiInput
-                :id="field.name"
-                :name="field.name"
-                type="email"
-                :value="field.state.value"
-                placeholder="john@example.com"
-                class="h-9 sm:h-10 text-xs sm:text-sm"
-                @input="
+              <UiInput :id="field.name" :name="field.name" type="email" :value="field.state.value"
+                placeholder="john@example.com" class="h-9 sm:h-10 text-xs sm:text-sm" @input="
                   field.handleChange(($event.target as HTMLInputElement).value)
-                "
-                @blur="field.handleBlur"
-              />
-              <p
-                v-if="!field.state.meta.isValid"
-                class="text-xs text-destructive"
-              >
-                <span
-                  v-for="(err, i) in field.state.meta.errors"
-                  :key="i"
-                  class="block"
-                >
+                  " @blur="field.handleBlur" />
+              <p v-if="!field.state.meta.isValid" class="text-xs text-destructive">
+                <span v-for="(err, i) in field.state.meta.errors" :key="i" class="block">
                   * {{ err?.message }}
                 </span>
               </p>
@@ -86,27 +71,12 @@ const form = useForm({
           <template #default="{ field }">
             <UiFormItem>
               <UiLabel :for="field.name" class="text-xs sm:text-sm">Password</UiLabel>
-              <UiInput
-                :id="field.name"
-                :name="field.name"
-                type="password"
-                :value="field.state.value"
-                placeholder="••••••••"
-                class="h-9 sm:h-10 text-xs sm:text-sm"
-                @input="
+              <UiInput :id="field.name" :name="field.name" type="password" :value="field.state.value"
+                placeholder="••••••••" class="h-9 sm:h-10 text-xs sm:text-sm" @input="
                   field.handleChange(($event.target as HTMLInputElement).value)
-                "
-                @blur="field.handleBlur"
-              />
-              <p
-                v-if="!field.state.meta.isValid"
-                class="text-xs text-destructive"
-              >
-                <span
-                  v-for="(err, i) in field.state.meta.errors"
-                  :key="i"
-                  class="block"
-                >
+                  " @blur="field.handleBlur" />
+              <p v-if="!field.state.meta.isValid" class="text-xs text-destructive">
+                <span v-for="(err, i) in field.state.meta.errors" :key="i" class="block">
                   * {{ err?.message }}
                 </span>
               </p>
@@ -116,10 +86,7 @@ const form = useForm({
 
         <form.Subscribe>
           <template #default="{ errorMap }">
-            <p
-              v-if="errorMap.onSubmit"
-              class="text-xs sm:text-sm text-destructive text-center"
-            >
+            <p v-if="errorMap.onSubmit" class="text-xs sm:text-sm text-destructive text-center">
               {{ errorMap.onSubmit }}
             </p>
           </template>
@@ -127,17 +94,9 @@ const form = useForm({
 
         <form.Subscribe>
           <template #default="{ canSubmit, isSubmitting }">
-            <UiButton
-              type="submit"
-              class="w-full h-9 sm:h-10 text-xs sm:text-sm"
-              :disabled="!canSubmit || isSubmitting"
-            >
-              <Icon
-                v-if="isSubmitting"
-                name="lucide:loader-2"
-                size="16"
-                class="animate-spin"
-              />
+            <UiButton type="submit" class="w-full h-9 sm:h-10 text-xs sm:text-sm"
+              :disabled="!canSubmit || isSubmitting">
+              <Icon v-if="isSubmitting" name="lucide:loader-2" size="16" class="animate-spin" />
               {{ isSubmitting ? "Signing in..." : "Sign In" }}
             </UiButton>
           </template>
@@ -148,10 +107,7 @@ const form = useForm({
     <UiCardFooter class="justify-center px-4 sm:px-6 pb-4 sm:pb-6">
       <p class="text-xs sm:text-sm text-muted-foreground">
         Don't have an account?
-        <button
-          class="text-foreground underline font-medium"
-          @click="authTabsStore.setActiveTab('register')"
-        >
+        <button class="text-foreground underline font-medium" @click="authTabsStore.setActiveTab('register')">
           Register
         </button>
       </p>

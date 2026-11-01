@@ -17,6 +17,7 @@ export default defineNuxtConfig({
       appBaseUrl: process.env.PUBLIC_APP_BASE_URL,
       betterAuthAppUrl: process.env.BETTER_AUTH_APP_URL,
     },
+    resendApiKey: process.env.RESEND_API_KEY,
     exchangeRateApiKey: process.env.EXCHANGE_RATE_API_KEY,
     betterAuthSecret: process.env.BETTER_AUTH_SECRET,
     upstashRedisRestUrl: process.env.UPSTASH_REDIS_REST_URL,
