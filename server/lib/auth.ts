@@ -3,17 +3,25 @@ import { db } from "./db";
 import { username, organization } from "better-auth/plugins";
 import { betterAuth } from "better-auth";
 
-const runtimeConfig = useRuntimeConfig();
+let betterAuthSecret: string;
+let trustedOriginsList: string[];
+
+try {
+  const runtimeConfig = useRuntimeConfig();
+  betterAuthSecret = runtimeConfig.betterAuthSecret || process.env.BETTER_AUTH_SECRET!;
+  trustedOriginsList = ["http://localhost:3000", "myuanggwe-mobile://"];
+} catch {
+  // Fallback when executed via Better Auth CLI / outside Nuxt runtime
+  betterAuthSecret = process.env.BETTER_AUTH_SECRET!;
+  trustedOriginsList = ["http://localhost:3000", "myuanggwe-mobile://"];
+}
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "sqlite",
   }),
   appName: "myuanggwe-nuxt",
-  trustedOrigins: [
-    "http://localhost:3000",
-    "myuanggwe-mobile://"
-  ],
+  trustedOrigins: trustedOriginsList,
   plugins: [
     organization({
       requireEmailVerificationOnInvitation: false,
@@ -30,7 +38,7 @@ export const auth = betterAuth({
       }
     }
   },
-  secret: runtimeConfig.betterAuthSecret,
+  secret: betterAuthSecret,
   emailAndPassword: {
     enabled: true
   },

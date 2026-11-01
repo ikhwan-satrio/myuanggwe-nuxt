@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "c8ab2a7b-254d-4b9a-a42b-03a414befe9c",
-  "prevId": "d896707f-a108-43c4-bb7c-902901f23c9d",
+  "id": "c3952fed-2965-4641-a709-ecc85100c9c4",
+  "prevId": "c8ab2a7b-254d-4b9a-a42b-03a414befe9c",
   "tables": {
     "account": {
       "name": "account",
@@ -79,6 +79,13 @@
         },
         "password": {
           "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "issuer": {
+          "name": "issuer",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
