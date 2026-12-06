@@ -34,7 +34,6 @@ const form = useForm({
     }
 
     await refreshNuxtData()
-    toast.info("your email must be verified please check your inbox then try login again")
   },
 });
 </script>
