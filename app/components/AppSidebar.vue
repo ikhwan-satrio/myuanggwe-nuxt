@@ -85,13 +85,13 @@ const signOutMutation = useMutation({
         to="/"
         class="flex items-center gap-2 px-2 pb-3 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
       >
-        <NuxtImg src="/favicon.png" width="30" class="rounded-full" />
-        <span class="text-md font-bold tracking-tight group-data-[collapsible=icon]:hidden">myuanggwe</span>
+        <NuxtImg src="/favicon.png" width="30" />
+        <span class="font-heading text-sm font-semibold tracking-tight group-data-[collapsible=icon]:hidden">myuanggwe</span>
       </NuxtLink>
       <UiDropdownMenu>
         <UiDropdownMenuTrigger :disabled="orgs?.pending.value">
-          <div class="flex border-2 border-gray-500 p-3 rounded-md items-center group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0">
-            <div class="border-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground">
+          <div class="flex border border-border p-3 items-center group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0">
+            <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-foreground text-background">
               <Icon name="lucide:user" size="14" />
             </div>
             <div class="flex flex-1 flex-col overflow-hidden">
@@ -105,7 +105,7 @@ const signOutMutation = useMutation({
         <UiDropdownMenuContent>
           <UiDropdownMenuItem>
             <button @click="switchOrgMutation.mutate(null)" :disabled="switchOrgMutation.isPending.value" class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="border-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-foreground text-primary-foreground">
+              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-foreground text-background">
                 <Icon name="lucide:user" size="14" />
               </div>
               <p>{{ t("sidebar.personal") }}</p>
@@ -115,7 +115,7 @@ const signOutMutation = useMutation({
           <UiDropdownMenuSeparator />
           <UiDropdownMenuItem v-for="org in orgs.data.value" v-if="orgs.data" :key="org.id">
             <button @click="switchOrgMutation.mutate(org.id)" :disabled="switchOrgMutation.isPending.value" class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="border-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-blue-600 text-primary-foreground">
+              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-muted text-foreground">
                 <Icon name="lucide:user" size="14" />
               </div>
               <p>{{ org.name }}</p>
@@ -123,7 +123,7 @@ const signOutMutation = useMutation({
           </UiDropdownMenuItem>
           <UiDropdownMenuItem v-else>
             <div class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="border-2 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground">
+              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-muted text-muted-foreground">
                 <Icon name="lucide:user" size="14" />
               </div>
               <p>{{ t("sidebar.empty") }}</p>
@@ -248,7 +248,7 @@ const signOutMutation = useMutation({
 
         <UiSidebarMenuItem>
           <UiSidebarMenuButton :tooltip="t('sidebar.footer.settings')" size="lg" class="hover:bg-accent">
-            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center bg-muted">
               <Icon name="lucide:user" size="16" />
             </div>
             <div class="flex flex-1 flex-col text-xs overflow-hidden">

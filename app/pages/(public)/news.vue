@@ -1,12 +1,8 @@
 <script setup lang="ts">
-useHead({
+usePageSeo({
   title: "News",
-  meta: [
-    {
-      name: "description",
-      content: "Latest financial and economic news from CNBC Indonesia",
-    },
-  ],
+  description: "Latest financial and economic news from CNBC Indonesia",
+  keywords: "myuanggwe, berita keuangan, financial news, berita ekonomi, pasar modal, CNBC Indonesia",
 });
 
 interface Article {

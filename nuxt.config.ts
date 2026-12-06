@@ -7,7 +7,13 @@ export default defineNuxtConfig({
     head: {
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      ]
+      ],
+      meta: [
+        { property: 'og:site_name', content: 'MyUangGwe' },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'theme-color', content: '#0a0a0a' },
+      ],
     }
   },
   css: ['~/assets/css/main.css'],

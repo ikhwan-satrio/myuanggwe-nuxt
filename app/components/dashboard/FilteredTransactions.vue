@@ -135,7 +135,7 @@ function exportCsv() {
               </p>
             </div>
             <div
-              class="text-xs sm:text-sm font-bold shrink-0 whitespace-nowrap"
+              class="font-heading text-xs sm:text-sm font-medium shrink-0 whitespace-nowrap tabular-nums"
               :class="
                 getTransactionDisplay(tx).isExpense
                   ? 'text-red-600'

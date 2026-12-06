@@ -6,18 +6,12 @@ import { useGoalsCrudStore } from "~/stores/crud/goals"
 
 const { $apolloClient } = useNuxtApp()
 
-useHead({
+usePageSeo({
   title: "Savings Goals | Track Your Targets",
-  meta: [
-    {
-      name: "description",
-      content: "Set financial targets, track your savings progress, and automatically allocate funds to each of your financial goals.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, target menabung otomatis alokasi dana, financial goal tracker Indonesia, nabung rutin mingguan bulanan, visual progress bar target finansial, capai tujuan keuangan liburan nikah rumah, separate savings goal per wallet, debt payoff goal tracking, aplikasi nabung untuk anak muda, savings goal dengan deadline, alokasi dana otomatis ke target, pantau progres nabung real-time, alternative celengan digital modern, goal-based saving app bahasa Indonesia",
-    },
-  ],
+  description:
+    "Set financial targets, track your savings progress, and automatically allocate funds to each of your financial goals.",
+  keywords:
+    "myuanggwe, target menabung, savings goal, progress nabung, alokasi dana, financial goal tracker",
 })
 
 definePageMeta({ middleware: ["auth"] })

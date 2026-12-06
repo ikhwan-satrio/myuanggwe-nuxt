@@ -5,19 +5,12 @@ import { useOrgsTabsStore } from "~/stores/orgs-tabs";
 const orgsTabStore = useOrgsTabsStore();
 const orgs = $authClient.useListOrganizations();
 
-useHead({
+usePageSeo({
   title: "Organizations | Manage Team Finances",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Create or manage organizations for team, small business, or group financial collaboration.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, manajemen keuangan organisasi tim UKM, collaborative finance app Indonesia, shared budget team expense tracking, bisnis kecil kelola uang bersama, organisasi karang taruna keuangan, UKM catat pemasukan pengeluaran tim, multi-user financial management gratis, kolaborasi catatan keuangan kelompok, owner admin member role-based access, keuangan transparan untuk organisasi, aplikasi kas organisasi digital, joint account digital untuk tim proyek, alternatif buku kas organisasi tradisional, shared financial dashboard untuk bisnis kecil",
-    },
-  ],
+  description:
+    "Create or manage organizations for team, small business, or group financial collaboration.",
+  keywords:
+    "myuanggwe, keuangan organisasi, collaborative finance, anggaran tim, multi-user finance, keuangan UKM",
 });
 
 definePageMeta({

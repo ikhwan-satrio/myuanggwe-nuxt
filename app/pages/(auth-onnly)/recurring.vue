@@ -5,18 +5,12 @@ import type { WalletType, CategoryType, RecurringTransactionType } from "~~/serv
 
 const { $apolloClient } = useNuxtApp()
 
-useHead({
+usePageSeo({
   title: "Recurring Transactions | Automated Tracking",
-  meta: [
-    {
-      name: "description",
-      content: "Manage your recurring transactions like bills, subscriptions, or salary to automate your financial tracking and never miss a record.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, transaksi berulang otomatis tagihan bulanan, auto debit subscription tracker, recurring payment scheduler Indonesia, langganan Netflix Spotify Gojek catat otomatis, gaji bulanan rutin pencatatan, atur cicilan kredit mobil rumah otomatis, bill reminder integrated dashboard, daily weekly monthly yearly frequency kustom, automated expense recording tool, langganan aplikasi berbayar tercatat, recurring income expense management, jangan sampai lupa bayar tagihan aplikasi catat",
-    },
-  ],
+  description:
+    "Manage your recurring transactions like bills, subscriptions, or salary to automate your financial tracking and never miss a record.",
+  keywords:
+    "myuanggwe, transaksi berulang, tagihan bulanan, recurring payment, subscription tracker, bill reminder",
 })
 
 definePageMeta({ middleware: ["auth"] })

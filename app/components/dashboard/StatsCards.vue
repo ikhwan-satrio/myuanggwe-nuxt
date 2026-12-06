@@ -56,7 +56,7 @@ function fmt(amount: number) {
         <Icon name="lucide:wallet" class="h-4 w-4 text-muted-foreground shrink-0" />
       </UiCardHeader>
       <UiCardContent class="px-3 pb-3 sm:px-6 sm:pb-6">
-        <div class="text-xl sm:text-2xl font-bold truncate">{{ fmt(totalBalance) }}</div>
+        <div class="font-heading text-xl sm:text-2xl font-semibold truncate tabular-nums">{{ fmt(totalBalance) }}</div>
         <p class="text-xs text-muted-foreground truncate">
           From {{ walletCount }} wallet{{ walletCount !== 1 ? 's' : '' }}
           <template v-if="store.selectedCurrency"> · {{ store.selectedCurrency }}</template>
@@ -70,7 +70,7 @@ function fmt(amount: number) {
         <Icon name="lucide:arrow-down-left" class="h-4 w-4 text-green-500 shrink-0" />
       </UiCardHeader>
       <UiCardContent class="px-3 pb-3 sm:px-6 sm:pb-6">
-        <div class="text-xl sm:text-2xl font-bold text-green-600 truncate">+{{ fmt(periodIncome) }}</div>
+        <div class="font-heading text-xl sm:text-2xl font-semibold text-green-600 truncate tabular-nums">+{{ fmt(periodIncome) }}</div>
         <p class="text-xs text-muted-foreground truncate">
           <template v-if="store.selectedCurrency">{{ store.selectedCurrency }} · </template>
           {{ store.dateRange.start?.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }}
@@ -86,7 +86,7 @@ function fmt(amount: number) {
         <Icon name="lucide:arrow-up-right" class="h-4 w-4 text-red-500 shrink-0" />
       </UiCardHeader>
       <UiCardContent class="px-3 pb-3 sm:px-6 sm:pb-6">
-        <div class="text-xl sm:text-2xl font-bold text-red-600 truncate">-{{ fmt(periodExpense) }}</div>
+        <div class="font-heading text-xl sm:text-2xl font-semibold text-red-600 truncate tabular-nums">-{{ fmt(periodExpense) }}</div>
         <p class="text-xs text-muted-foreground truncate">
           <template v-if="store.selectedCurrency">{{ store.selectedCurrency }} · </template>
           {{ store.dateRange.start?.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }}

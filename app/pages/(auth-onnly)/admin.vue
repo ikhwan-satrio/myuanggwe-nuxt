@@ -2,7 +2,11 @@
 const { $authClient } = useNuxtApp();
 const session = $authClient.useSession();
 
-useHead({ title: "Admin Panel" });
+usePageSeo({
+  title: "Admin Panel",
+  description: "Internal admin panel for platform analytics and user management.",
+  keywords: "myuanggwe, admin panel, platform analytics, user management",
+});
 
 definePageMeta({ middleware: ["auth", "developer"] });
 

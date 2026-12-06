@@ -3,17 +3,17 @@ import { motion, AnimatePresence, useScroll, useTransform } from "motion-v";
 
 const { t } = useI18n();
 
-useHead({
-  meta: [
-    {
-      name: "description",
-      content: t('landing.meta.description'),
-    },
-    {
-      name: "keywords",
-      content: t('landing.meta.keywords'),
-    },
-  ],
+usePageSeo({
+  description: () => t("landing.meta.description"),
+  keywords: () => t("landing.meta.keywords"),
+});
+
+const headingPrefix = computed(() => {
+  const heading = t("landing.heading");
+  const highlight = t("landing.headingHighlight");
+  return heading.endsWith(highlight)
+    ? heading.slice(0, heading.length - highlight.length)
+    : heading;
 });
 
 const { scrollYProgress } = useScroll();
@@ -40,20 +40,8 @@ const openFaq = ref<number | null>(null);
     <section
       class="relative min-h-dvh flex flex-col items-center justify-center px-4 sm:px-6 overflow-hidden"
     >
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          class="absolute -top-1/4 -left-1/4 w-[80vmin] h-[80vmin] rounded-full bg-primary/5 blur-3xl"
-        />
-        <div
-          class="absolute top-1/3 -right-1/4 w-[70vmin] h-[70vmin] rounded-full bg-chart-2/10 blur-3xl"
-        />
-        <div
-          class="absolute -bottom-1/4 left-1/3 w-[60vmin] h-[60vmin] rounded-full bg-chart-1/5 blur-3xl"
-        />
-      </div>
-
       <div
-        class="absolute inset-0 pointer-events-none opacity-[0.015] dark:opacity-[0.03]"
+        class="absolute inset-0 pointer-events-none opacity-[0.02] dark:opacity-[0.04]"
         style="
           background-image: radial-gradient(
             circle,
@@ -74,13 +62,9 @@ const openFaq = ref<number | null>(null);
           :transition="{ duration: 0.5, delay: 0.1 }"
         >
           <UiBadge
-            class="mb-4 sm:mb-6 px-3 sm:px-4 py-1 text-xs font-medium rounded-full"
+            class="mb-4 sm:mb-6 px-3 sm:px-4 py-1 text-xs font-medium font-heading tracking-widest uppercase"
             variant="secondary"
           >
-            <Icon
-              name="lucide:sparkles"
-              class="mr-1.5 h-3 w-3 sm:h-3.5 sm:w-3.5"
-            />
             {{ $t('landing.badge') }}
           </UiBadge>
         </motion.div>
@@ -89,14 +73,11 @@ const openFaq = ref<number | null>(null);
           :initial="{ opacity: 0, y: 32 }"
           :animate="{ opacity: 1, y: 0 }"
           :transition="{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }"
-          class="text-[clamp(2rem,8vw,5rem)] sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.05] mb-4 sm:mb-6"
+          class="font-heading text-[clamp(2rem,7vw,4.5rem)] font-semibold tracking-tight text-foreground leading-[1.1] mb-4 sm:mb-6"
         >
-          <span class="sm:hidden">{{ $t('landing.heading') }}</span>
-          <span class="hidden sm:inline"
-            >{{ $t('landing.heading').split(',')[0] }},<br /><span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-chart-2"
-              >{{ $t('landing.headingHighlight') }}</span
-            ></span
+          <span>{{ headingPrefix }}<br /></span>
+          <span class="bg-foreground text-background px-2 py-0.5 inline-block"
+            >{{ $t('landing.headingHighlight') }}</span
           >
         </motion.h1>
 
@@ -145,15 +126,21 @@ const openFaq = ref<number | null>(null);
               { value: '100%', label: $t('landing.stats.free') },
               { value: '6+', label: $t('landing.stats.features') },
               { value: '∞', label: $t('landing.stats.transactions') },
-              { value: '🔒', label: $t('landing.stats.secure') },
+              { icon: 'lucide:shield-check', label: $t('landing.stats.secure') },
             ]"
             :key="stat.label"
             class="flex flex-col items-center gap-1"
           >
             <span
-              class="text-xl sm:text-2xl md:text-3xl font-bold text-foreground"
-              >{{ stat.value }}</span
+              class="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-foreground tabular-nums"
             >
+              <Icon
+                v-if="stat.icon"
+                :name="stat.icon"
+                class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
+              />
+              <template v-else>{{ stat.value }}</template>
+            </span>
             <span class="text-xs text-muted-foreground whitespace-nowrap">{{
               stat.label
             }}</span>
@@ -185,16 +172,13 @@ const openFaq = ref<number | null>(null);
         :whileInView="{ opacity: 1, y: 0 }"
         :transition="{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }"
         :viewport="{ once: true, margin: '-100px' }"
-        class="relative rounded-xl overflow-hidden border border-border shadow-2xl bg-card"
+        class="relative overflow-hidden ring-1 ring-border bg-card"
       >
         <div
-          class="hidden sm:flex items-center gap-2 px-4 py-3 bg-muted/50 border-b border-border"
+          class="hidden sm:flex items-center px-4 py-2.5 bg-muted/50 border-b border-border"
         >
-          <div class="h-3 w-3 rounded-full bg-destructive/70" />
-          <div class="h-3 w-3 rounded-full bg-chart-3/70" />
-          <div class="h-3 w-3 rounded-full bg-chart-2/70" />
           <div
-            class="mx-auto flex items-center gap-2 text-xs text-muted-foreground bg-muted rounded-full px-4 py-1"
+            class="flex items-center gap-2 text-[11px] font-heading text-muted-foreground"
           >
             <Icon name="lucide:lock" class="h-3 w-3" />
             <span>myuanggwe.app/dashboard</span>
@@ -205,26 +189,26 @@ const openFaq = ref<number | null>(null);
           class="p-3 sm:p-4 md:p-6 lg:p-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"
         >
           <UiCard
-            class="sm:col-span-1 bg-gradient-to-br from-primary to-chart-2 text-primary-foreground border-0"
+            class="sm:col-span-1 bg-foreground text-background border-0"
           >
             <UiCardHeader class="pb-2 px-3 sm:px-6 pt-3 sm:pt-6">
               <UiCardTitle
-                class="text-xs sm:text-sm font-medium text-primary-foreground/80"
+                class="text-[10px] font-heading tracking-widest uppercase font-medium text-background/60"
                 >{{ $t('landing.preview.totalBalance') }}</UiCardTitle
               >
             </UiCardHeader>
             <UiCardContent class="px-3 sm:px-6 pb-3 sm:pb-6">
-              <p class="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">
+              <p class="font-heading text-2xl sm:text-3xl font-semibold mb-3 sm:mb-4 tabular-nums">
                 Rp 12.450.000
               </p>
               <div class="flex flex-col xs:flex-row gap-2 sm:gap-4 text-xs">
                 <div>
-                  <p class="text-primary-foreground/70">{{ $t('landing.preview.income') }}</p>
-                  <p class="font-semibold">+Rp 8.000.000</p>
+                  <p class="text-background/60">{{ $t('landing.preview.income') }}</p>
+                  <p class="font-heading font-medium tabular-nums">+Rp 8.000.000</p>
                 </div>
                 <div>
-                  <p class="text-primary-foreground/70">{{ $t('landing.preview.expense') }}</p>
-                  <p class="font-semibold">-Rp 3.200.000</p>
+                  <p class="text-background/60">{{ $t('landing.preview.expense') }}</p>
+                  <p class="font-heading font-medium tabular-nums">-Rp 3.200.000</p>
                 </div>
               </div>
             </UiCardContent>
@@ -242,21 +226,21 @@ const openFaq = ref<number | null>(null);
               <div
                 v-for="tx in [
                   {
-                    icon: '🍜',
+                    icon: 'lucide:utensils',
                     name: 'Makan Siang',
                     cat: 'Makanan',
                     amount: '-Rp 35.000',
                     income: false,
                   },
                   {
-                    icon: '💼',
+                    icon: 'lucide:briefcase',
                     name: 'Gaji Bulanan',
                     cat: 'Pendapatan',
                     amount: '+Rp 8.000.000',
                     income: true,
                   },
                   {
-                    icon: '⚡',
+                    icon: 'lucide:zap',
                     name: 'Bayar Listrik',
                     cat: 'Tagihan',
                     amount: '-Rp 250.000',
@@ -267,9 +251,11 @@ const openFaq = ref<number | null>(null);
                 class="flex items-center justify-between py-1.5 sm:py-2 border-b last:border-0 border-border"
               >
                 <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <span class="text-base sm:text-xl shrink-0">{{
-                    tx.icon
-                  }}</span>
+                  <span
+                    class="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center bg-muted"
+                  >
+                    <Icon :name="tx.icon" class="h-3.5 w-3.5 sm:h-4 sm:w-4 text-foreground" />
+                  </span>
                   <div class="min-w-0">
                     <p
                       class="text-xs sm:text-sm font-medium text-foreground truncate"
@@ -284,7 +270,7 @@ const openFaq = ref<number | null>(null);
                   </div>
                 </div>
                 <span
-                  class="text-xs sm:text-sm font-semibold shrink-0 ml-2"
+                  class="font-heading text-xs sm:text-sm font-medium shrink-0 ml-2 tabular-nums"
                   :class="
                     tx.income
                       ? 'text-green-600 dark:text-green-400'
@@ -318,9 +304,9 @@ const openFaq = ref<number | null>(null);
                   <span class="text-muted-foreground">{{ budget.name }}</span>
                   <span class="text-muted-foreground">{{ budget.used }}%</span>
                 </div>
-                <div class="h-1.5 sm:h-2 rounded-full bg-muted overflow-hidden">
+                <div class="h-1.5 sm:h-2 bg-muted overflow-hidden">
                   <div
-                    class="h-full rounded-full bg-primary transition-all"
+                    class="h-full bg-foreground transition-all"
                     :style="{ width: budget.used + '%' }"
                   />
                 </div>
@@ -344,12 +330,12 @@ const openFaq = ref<number | null>(null);
         class="text-center mb-10 sm:mb-16"
       >
         <UiBadge
-          class="mb-3 sm:mb-4 px-3 sm:px-4 py-1 text-xs rounded-full"
+          class="mb-3 sm:mb-4 px-3 sm:px-4 py-1 text-[10px] font-heading tracking-widest uppercase"
           variant="outline"
           >{{ $t('landing.features.badge') }}</UiBadge
         >
         <h2
-          class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight px-2"
+          class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground leading-tight px-2"
         >
           {{ $t('landing.features.title') }}<br class="hidden xs:inline" />
           <span class="text-muted-foreground">{{ $t('landing.features.subtitle') }}</span>
@@ -367,10 +353,10 @@ const openFaq = ref<number | null>(null);
           :transition="{ duration: 0.5 }"
           :viewport="{ once: true }"
           :whileHover="{ y: -4, transition: { duration: 0.2 } }"
-          class="group rounded-xl border border-border bg-card p-4 sm:p-5 md:p-6 transition-shadow hover:shadow-lg cursor-default"
+          class="group ring-1 ring-border bg-card p-4 sm:p-5 md:p-6 transition-shadow hover:shadow-lg cursor-default"
         >
           <div
-            class="mb-3 sm:mb-4 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
+            class="mb-3 sm:mb-4 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center bg-foreground text-background"
           >
             <Icon
               :name="`lucide:${feature.icon}`"
@@ -403,12 +389,12 @@ const openFaq = ref<number | null>(null);
           class="text-center mb-10 sm:mb-16"
         >
           <UiBadge
-            class="mb-3 sm:mb-4 px-3 sm:px-4 py-1 text-xs rounded-full"
+            class="mb-3 sm:mb-4 px-3 sm:px-4 py-1 text-[10px] font-heading tracking-widest uppercase"
             variant="outline"
             >{{ $t('landing.how.badge') }}</UiBadge
           >
           <h2
-            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight px-2"
+            class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground leading-tight px-2"
           >
             {{ $t('landing.how.title') }}<br />
             <span class="text-primary">{{ $t('landing.how.subtitle') }}</span>
@@ -428,10 +414,10 @@ const openFaq = ref<number | null>(null);
             }"
             :viewport="{ once: true }"
             :whileHover="{ x: 4, transition: { duration: 0.2 } }"
-            class="flex items-start gap-4 sm:gap-6 rounded-xl border border-border bg-card p-4 sm:p-5 md:p-6 hover:border-primary/30 transition-colors cursor-default group"
+            class="flex items-start gap-4 sm:gap-6 ring-1 ring-border bg-card p-4 sm:p-5 md:p-6 hover:ring-foreground/40 transition-shadow cursor-default group"
           >
             <span
-              class="text-2xl sm:text-3xl md:text-4xl font-bold text-muted-foreground group-hover:text-primary transition-colors shrink-0 leading-none"
+              class="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-muted-foreground group-hover:text-foreground transition-colors shrink-0 leading-none tabular-nums"
             >
               {{ (step + 1).toString().padStart(2, '0') }}
             </span>
@@ -457,37 +443,21 @@ const openFaq = ref<number | null>(null);
       class="px-4 sm:px-6 md:px-12 py-16 sm:py-24 max-w-4xl mx-auto text-center"
     >
       <motion.div
-        :initial="{ opacity: 0, scale: 0.95 }"
-        :whileInView="{ opacity: 1, scale: 1 }"
+        :initial="{ opacity: 0, y: 24 }"
+        :whileInView="{ opacity: 1, y: 0 }"
         :transition="{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }"
         :viewport="{ once: true }"
-        class="relative rounded-xl overflow-hidden bg-gradient-to-br from-primary to-chart-2 p-6 sm:p-8 md:p-12 lg:p-16"
+        class="relative bg-foreground text-background p-6 sm:p-8 md:p-12 lg:p-16"
       >
-        <div
-          class="absolute inset-0 pointer-events-none"
-          style="
-            background-image:
-              radial-gradient(
-                circle at 20% 50%,
-                rgba(255, 255, 255, 0.1) 0%,
-                transparent 60%
-              ),
-              radial-gradient(
-                circle at 80% 20%,
-                rgba(255, 255, 255, 0.08) 0%,
-                transparent 50%
-              );
-          "
-        />
         <div class="relative z-10">
           <h2
-            class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-3 sm:mb-4"
+            class="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight mb-3 sm:mb-4"
           >
             {{ $t('landing.cta.title') }}<br />
-            <span class="opacity-80">{{ $t('landing.cta.subtitle') }}</span>
+            <span class="opacity-70">{{ $t('landing.cta.subtitle') }}</span>
           </h2>
           <p
-            class="text-sm sm:text-base md:text-lg text-primary-foreground/80 mb-6 sm:mb-8 max-w-md mx-auto px-2"
+            class="text-sm sm:text-base md:text-lg text-background/70 mb-6 sm:mb-8 max-w-md mx-auto px-2"
           >
             {{ $t('landing.cta.desc') }}
           </p>
@@ -518,7 +488,7 @@ const openFaq = ref<number | null>(null);
         :viewport="{ once: true }"
         class="text-center mb-8 sm:mb-12"
       >
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+        <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold text-foreground">
           {{ $t('landing.faq.title') }}
         </h2>
       </motion.div>
@@ -531,7 +501,7 @@ const openFaq = ref<number | null>(null);
           :whileInView="{ opacity: 1, y: 0 }"
           :transition="{ duration: 0.4, delay: i * 0.08 }"
           :viewport="{ once: true }"
-          class="rounded-xl border border-border overflow-hidden"
+          class="ring-1 ring-border overflow-hidden"
         >
           <button
             class="w-full flex items-center justify-between p-3 sm:p-4 md:p-5 text-left bg-card hover:bg-muted/50 transition-colors gap-2"

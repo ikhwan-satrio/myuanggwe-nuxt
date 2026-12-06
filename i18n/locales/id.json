@@ -105,10 +105,10 @@
   },
   "dashboard": {
     "title": "Dasbor | Ringkasan Keuangan",
-    "subtitle": "Financial overview",
+    "subtitle": "Ringkasan keuangan",
     "meta": {
       "description": "Pantau ringkasan keuangan Anda - saldo total, pemasukan, pengeluaran, dan anggaran bulanan dalam satu tampilan.",
-      "keywords": "myuanggwe app, dashboard keuangan pribadi, ringkasan saldo pemasukan pengeluaran, financial overview gratis Indonesia, pantau keuangan harian"
+      "keywords": "myuanggwe, dashboard keuangan, ringkasan saldo, pemasukan pengeluaran, anggaran bulanan, pantau keuangan harian"
     },
     "filter": {
       "period": "Periode Analisis",

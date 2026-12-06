@@ -56,7 +56,7 @@ function fmt(amount: number) {
           </div>
           <div class="min-w-0">
             <p class="text-xs sm:text-sm font-medium">Period Savings</p>
-            <p class="text-lg sm:text-2xl font-bold truncate">{{ fmt(periodIncome - periodExpense) }}</p>
+            <p class="font-heading text-lg sm:text-2xl font-semibold truncate tabular-nums">{{ fmt(periodIncome - periodExpense) }}</p>
           </div>
         </div>
         <div class="flex items-center gap-3 sm:gap-4 rounded-lg border bg-muted/30 p-3 sm:p-4">

@@ -5,19 +5,12 @@ import type { WalletType } from "~~/server/lib/db/schemas";
 
 const { $apolloClient } = useNuxtApp();
 
-useHead({
+usePageSeo({
   title: "Wallets | Manage Accounts & Balance",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Manage all your financial accounts and wallets - bank, credit cards, and cash - in one place.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, multi-wallet management Indonesia, kelola dompet bank e-wallet tunai, aplikasi catat saldo rekening, credit card spending tracker gratis, cashless expense manager, dompet digital terintegrasi GoPay OVO DANA, bank account aggregation tool, kelompokkan dompet untuk anggaran terpisah, digital wallet balance overview real-time, manajemen saldo multi mata uang IDR USD",
-    },
-  ],
+  description:
+    "Manage all your financial accounts and wallets - bank, credit cards, and cash - in one place.",
+  keywords:
+    "myuanggwe, multi wallet, dompet digital, e-wallet, rekening bank, kartu kredit, saldo multi mata uang",
 });
 
 definePageMeta({ middleware: ["auth"] });

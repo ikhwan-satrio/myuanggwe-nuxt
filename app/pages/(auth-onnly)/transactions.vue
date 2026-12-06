@@ -5,20 +5,12 @@ import type { TransactionMerge } from "~/lib/@types/transaction";
 
 const { $apolloClient } = useNuxtApp();
 
-useHead({
+usePageSeo({
   title: "Transactions | Track Income & Expenses",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Track and manage all your financial transactions - income, expenses, and transfers between wallets in one place.",
-    },
-    {
-      name: "keywords",
-      content:
-        "myuanggwe app, catat transaksi harian gratis Indonesia, pencatatan pemasukan pengeluaran otomatis, transfer antar dompet cash bank e-wallet, recurring transaction scheduler, expense tracker multi kategori, income expense transfer log detail, financial transaction history lengkap, aplikasi catet uang harian, spending record keeping tool, transaction filtering by wallet category date, cash flow tracking pribadi, alternative to buku kas tradisional digital",
-    },
-  ],
+  description:
+    "Track and manage all your financial transactions - income, expenses, and transfers between wallets in one place.",
+  keywords:
+    "myuanggwe, catat transaksi, expense tracker, riwayat transaksi, pemasukan pengeluaran, cash flow pribadi",
 });
 
 definePageMeta({ middleware: ["auth"] });

@@ -411,4 +411,10 @@ export const UPDATE_FINANCIAL_GOAL = gql`
   }
 `
 
+export const DELETE_FINANCIAL_GOAL = gql`
+  mutation DeleteFinancialGoal($id: ID!) {
+    deleteFinancialGoal(id: $id)
+  }
+`
+
 

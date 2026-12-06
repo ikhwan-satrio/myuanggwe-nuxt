@@ -53,7 +53,7 @@ defineProps<{
               <p class="text-xs text-muted-foreground truncate">{{ getTransactionDisplay(tx).subtitle }}</p>
             </div>
             <div
-              class="text-xs sm:text-sm font-bold shrink-0 whitespace-nowrap"
+              class="font-heading text-xs sm:text-sm font-medium shrink-0 whitespace-nowrap tabular-nums"
               :class="getTransactionDisplay(tx).isExpense ? 'text-red-600' : 'text-green-600'"
             >
               {{ getTransactionDisplay(tx).isExpense ? '-' : '+' }}

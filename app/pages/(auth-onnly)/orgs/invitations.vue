@@ -37,18 +37,10 @@ const filteredInvitations = computed(() => {
   });
 });
 
-useHead({
+usePageSeo({
   title: "Invitations | Join Organization",
-  meta: [
-    {
-      name: "description",
-      content: "View and manage invitations to join organizations or collaborative finance teams.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, undangan bergabung organisasi keuangan, invitation to join financial team, accept reject invitation kolaborasi, pending invitation management, team finance invite system, daftar undangan masuk organisasi, invitation ID based join mechanism, collaborative finance invitation tracker, undangan bergabung tim UKM, invitation management dashboard",
-    },
-  ],
+  description: "View and manage invitations to join organizations or collaborative finance teams.",
+  keywords: "myuanggwe, undangan organisasi, invitation finance team, join organization, kolaborasi keuangan tim",
 });
 
 definePageMeta({

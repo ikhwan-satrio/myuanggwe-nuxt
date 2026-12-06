@@ -5,12 +5,10 @@ const { t } = useI18n();
 const store = useDashboardStore();
 const { $apolloClient } = useNuxtApp();
 
-useHead({
-  title: t("dashboard.title"),
-  meta: [
-    { name: "description", content: t("dashboard.meta.description") },
-    { name: "keywords", content: t("dashboard.meta.keywords") },
-  ],
+usePageSeo({
+  title: () => t("dashboard.title"),
+  description: () => t("dashboard.meta.description"),
+  keywords: () => t("dashboard.meta.keywords"),
 });
 
 definePageMeta({ middleware: ["auth"] });
@@ -104,9 +102,11 @@ const availableCurrencies = computed(() => [
   <div class="mx-auto max-w-7xl space-y-4 sm:space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Dashboard</h1>
+        <h1 class="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+          {{ t("dashboard.title").split("|")[0].trim() }}
+        </h1>
         <p class="text-xs text-muted-foreground sm:text-sm">
-          Financial overview
+          {{ t("dashboard.subtitle") }}
         </p>
       </div>
       <UiButton as-child size="sm" class="w-full sm:w-auto">

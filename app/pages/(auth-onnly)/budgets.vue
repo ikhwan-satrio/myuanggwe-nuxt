@@ -5,19 +5,13 @@ import type { BudgetType, CategoryType, WalletType } from "~~/server/lib/db/sche
 
 const { $apolloClient } = useNuxtApp()
 
-useHead({
+usePageSeo({
   title: "Budgets | Manage Spending Limits",
-  meta: [
-    {
-      name: "description",
-      content: "Manage your monthly and yearly budgets for each expense category to keep your finances under control.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, anggaran bulanan per kategori real-time, budget planner Indonesia gratis, batas pengeluaran pintar notifikasi, yearly spending limit tracker, percentage-based budget monitoring, atur budget makan transport hiburan, early warning over budget alert, aplikasi amplop digital terbaru, envelope budgeting system bahasa Indonesia, anggaran cerdas untuk anak kos dan keluarga, budget vs actual comparison chart",
-    },
-  ],
-})
+  description:
+    "Manage your monthly and yearly budgets for each expense category to keep your finances under control.",
+  keywords:
+    "myuanggwe, anggaran bulanan, budget planner, batas pengeluaran, budget per kategori, expense limit, pengelolaan keuangan",
+});
 
 definePageMeta({ middleware: ["auth"] })
 

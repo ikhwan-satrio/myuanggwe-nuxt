@@ -98,18 +98,12 @@ const handleDeleteOrg = () => {
   deleteOrgMutation.mutate()
 }
 
-useHead({
+usePageSeo({
   title: "Manage Organization | Team Management",
-  meta: [
-    {
-      name: "description",
-      content: "Manage team members, assign roles, and monitor your organization's finances collaboratively.",
-    },
-    {
-      name: "keywords",
-      content: "myuanggwe app, kelola anggota organisasi owner admin member, role-based team management keuangan, promote demote member role, hapus anggota organisasi tim, delete organization permanent data, manajemen tim bisnis kecil Indonesia, organization members table overview, collaborative finance admin panel, manage organization permissions Indonesia, team financial management dashboard untuk owner, UKM member management tool, keamanan data organisasi multi-level access",
-    },
-  ],
+  description:
+    "Manage team members, assign roles, and monitor your organization's finances collaboratively.",
+  keywords:
+    "myuanggwe, kelola anggota organisasi, role based access, manajemen tim keuangan, owner admin member, keuangan tim",
 })
 
 definePageMeta({
