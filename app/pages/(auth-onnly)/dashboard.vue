@@ -99,19 +99,26 @@ const availableCurrencies = computed(() => [
 </script>
 
 <template>
-  <div class="mx-auto max-w-7xl space-y-4 sm:space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-          {{ t("dashboard.title").split("|")[0].trim() }}
-        </h1>
-        <p class="text-xs text-muted-foreground sm:text-sm">
-          {{ t("dashboard.subtitle") }}
+  <div class="space-y-6">
+    <div class="flex flex-col gap-4 rounded-3xl border border-border/70 bg-card/70 p-5 shadow-sm backdrop-blur sm:flex-row sm:items-end sm:justify-between sm:p-6">
+      <div class="space-y-2">
+        <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-primary uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-primary" />
+          Overview
         </p>
+        <div>
+          <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            {{ t("dashboard.title").split("|")[0].trim() }}
+          </h1>
+          <p class="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+            {{ t("dashboard.subtitle") }}
+          </p>
+        </div>
       </div>
-      <UiButton as-child size="sm" class="w-full sm:w-auto">
-        <NuxtLink to="/transactions" class="gap-1.5">
-          <Icon name="lucide:plus" class="h-4 w-4 shrink-0" /> New Transaction
+      <UiButton as-child class="h-10 rounded-xl px-4 sm:w-auto">
+        <NuxtLink to="/transactions" class="gap-2">
+          <Icon name="lucide:plus" class="h-4 w-4 shrink-0" />
+          New transaction
         </NuxtLink>
       </UiButton>
     </div>
@@ -133,14 +140,16 @@ const availableCurrencies = computed(() => [
       :period-loading="periodLoading"
     />
 
-    <DashboardFilteredTransactions
-      :transactions="filteredTransactions"
-      :filtered-loading="filteredLoading"
-    />
+    <div class="grid gap-6 xl:grid-cols-[1.35fr_0.95fr]">
+      <DashboardFilteredTransactions
+        :transactions="filteredTransactions"
+        :filtered-loading="filteredLoading"
+      />
 
-    <DashboardRecentTransactions
-      :transactions="recentTransactions"
-      :loading="recentLoading"
-    />
+      <DashboardRecentTransactions
+        :transactions="recentTransactions"
+        :loading="recentLoading"
+      />
+    </div>
   </div>
 </template>

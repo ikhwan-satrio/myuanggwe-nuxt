@@ -79,55 +79,56 @@ const signOutMutation = useMutation({
 </script>
 
 <template>
-  <UiSidebar>
-    <UiSidebarHeader>
+  <UiSidebar class="border-r border-sidebar-border/80 bg-sidebar">
+    <UiSidebarHeader class="gap-3 px-3 py-4">
       <NuxtLink
         to="/"
-        class="flex items-center gap-2 px-2 pb-3 p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+        class="flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
       >
-        <NuxtImg src="/favicon.png" width="30" />
-        <span class="font-heading text-sm font-semibold tracking-tight group-data-[collapsible=icon]:hidden">myuanggwe</span>
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/15">
+          <NuxtImg src="/favicon.png" width="22" height="22" />
+        </div>
+        <div class="min-w-0 group-data-[collapsible=icon]:hidden">
+          <p class="font-heading text-sm font-semibold tracking-tight text-sidebar-foreground">MyUangGwe</p>
+          <p class="text-[11px] text-muted-foreground">Finance workspace</p>
+        </div>
       </NuxtLink>
       <UiDropdownMenu>
-        <UiDropdownMenuTrigger :disabled="orgs?.pending.value">
-          <div class="flex border border-border p-3 items-center group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:border-0">
-            <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-foreground text-background">
-              <Icon name="lucide:user" size="14" />
+        <UiDropdownMenuTrigger :disabled="orgs?.pending.value" class="w-full text-left">
+          <div class="flex items-center gap-3 rounded-xl border border-sidebar-border bg-background/70 p-2.5 transition-colors hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-1">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Icon name="lucide:user" size="15" />
             </div>
-            <div class="flex flex-1 flex-col overflow-hidden">
-              <UiSkeleton v-if="activeOrgs.isPending" class="h-3 w-20 mb-1" />
-              <span v-else-if="activeOrgs.data?.name" class="truncate text-xs font-semibold">{{ activeOrgs.data.name }}</span>
-              <span v-else class="truncate text-xs font-semibold">Personal</span>
+            <div class="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+              <span class="text-[11px] text-muted-foreground">Workspace</span>
+              <UiSkeleton v-if="activeOrgs.isPending" class="mt-1 h-3.5 w-20" />
+              <span v-else-if="activeOrgs.data?.name" class="truncate text-sm font-medium text-sidebar-foreground">{{ activeOrgs.data.name }}</span>
+              <span v-else class="truncate text-sm font-medium text-sidebar-foreground">Personal</span>
             </div>
-            <Icon name="lucide:chevron-down" size="16" class="opacity-50" />
+            <Icon name="lucide:chevrons-up-down" size="15" class="shrink-0 text-muted-foreground group-data-[collapsible=icon]:hidden" />
           </div>
         </UiDropdownMenuTrigger>
-        <UiDropdownMenuContent>
-          <UiDropdownMenuItem>
-            <button @click="switchOrgMutation.mutate(null)" :disabled="switchOrgMutation.isPending.value" class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-foreground text-background">
+        <UiDropdownMenuContent align="start" class="w-60">
+          <UiDropdownMenuItem class="p-0">
+            <button @click="switchOrgMutation.mutate(null)" :disabled="switchOrgMutation.isPending.value" class="flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left">
+              <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
                 <Icon name="lucide:user" size="14" />
               </div>
-              <p>{{ t("sidebar.personal") }}</p>
+              <span class="truncate text-sm">{{ t("sidebar.personal") }}</span>
             </button>
           </UiDropdownMenuItem>
 
           <UiDropdownMenuSeparator />
-          <UiDropdownMenuItem v-for="org in orgs.data.value" v-if="orgs.data" :key="org.id">
-            <button @click="switchOrgMutation.mutate(org.id)" :disabled="switchOrgMutation.isPending.value" class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-muted text-foreground">
-                <Icon name="lucide:user" size="14" />
+          <UiDropdownMenuItem v-for="org in orgs.data.value" v-if="orgs.data" :key="org.id" class="p-0">
+            <button @click="switchOrgMutation.mutate(org.id)" :disabled="switchOrgMutation.isPending.value" class="flex w-full items-center gap-3 rounded-md px-2 py-2.5 text-left">
+              <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-foreground">
+                <Icon name="lucide:building-2" size="14" />
               </div>
-              <p>{{ org.name }}</p>
+              <span class="truncate text-sm">{{ org.name }}</span>
             </button>
           </UiDropdownMenuItem>
-          <UiDropdownMenuItem v-else>
-            <div class="flex items-center w-55 justify-between py-3 px-2">
-              <div class="flex h-6 w-6 shrink-0 items-center justify-center bg-muted text-muted-foreground">
-                <Icon name="lucide:user" size="14" />
-              </div>
-              <p>{{ t("sidebar.empty") }}</p>
-            </div>
+          <UiDropdownMenuItem v-else disabled>
+            <span class="text-sm text-muted-foreground">{{ t("sidebar.empty") }}</span>
           </UiDropdownMenuItem>
         </UiDropdownMenuContent>
       </UiDropdownMenu>

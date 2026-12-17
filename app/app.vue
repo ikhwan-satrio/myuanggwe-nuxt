@@ -25,12 +25,12 @@ const isRoot = computed(() => {
 </script>
 
 <template>
-  <NuxtLoadingIndicator />
+  <NuxtLoadingIndicator color="var(--primary)" />
   <SidebarProvider :defaultOpen="!isRoot">
     <AppSidebar />
-    <div class="w-full">
+    <div class="min-h-svh w-full bg-background">
       <AppHeader />
-      <main class="w-full p-3">
+      <main class="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-8">
         <NuxtPage />
       </main>
     </div>

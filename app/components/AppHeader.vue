@@ -19,21 +19,27 @@ const availableLocales = computed(() =>
 
 <template>
   <header
-    class="flex z-20 h-20 w-full sticky top-0 shrink-0 items-center justify-between gap-4 border-b-2 border-border bg-background/80 backdrop-blur-md p-3"
+    class="sticky top-0 z-20 flex h-16 w-full shrink-0 items-center justify-between gap-4 border-b border-border/80 bg-background/85 px-4 backdrop-blur-xl sm:px-6"
   >
-    <ClientOnly>
-      <template #fallback>
-        <UiSkeleton class="w-8 h-8" />
-      </template>
-      <UtilsToggleSidebar />
-    </ClientOnly>
+    <div class="flex items-center gap-3">
+      <ClientOnly>
+        <template #fallback>
+          <UiSkeleton class="h-9 w-9 rounded-lg" />
+        </template>
+        <UtilsToggleSidebar />
+      </ClientOnly>
+      <div class="hidden sm:block">
+        <p class="text-sm font-semibold tracking-tight text-foreground">MyUangGwe</p>
+        <p class="text-[11px] text-muted-foreground">Personal finance, made clear</p>
+      </div>
+    </div>
 
     <div class="flex items-center gap-2">
       <UiSelect
         :model-value="locale"
         @update:model-value="(v: any) => setLocale(v)"
       >
-        <UiSelectTrigger class="w-28 h-9">
+        <UiSelectTrigger class="h-9 w-[132px] rounded-lg bg-background">
           <UiSelectValue />
         </UiSelectTrigger>
         <UiSelectContent>
@@ -47,10 +53,9 @@ const availableLocales = computed(() =>
         </UiSelectContent>
       </UiSelect>
 
-      <!-- Dark Mode Toggle -->
       <ClientOnly>
         <template #fallback>
-          <UiSkeleton class="w-8 h-8" />
+          <UiSkeleton class="h-9 w-9 rounded-lg" />
         </template>
         <UtilsToggleMode />
       </ClientOnly>
